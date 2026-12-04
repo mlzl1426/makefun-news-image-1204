@@ -1,38 +1,29 @@
-# The World in One Day — Friday 4 December 2026
+# Friday 4 December 2026: illustrated world front page — 32 sourced stories, 7 continents, Kyiv mourns, record El Niño, Kim returns
 
-[![make.fun competition](https://make.fun/badge/news-image-20261204.svg)](https://make.fun/c/news-image-20261204)
-[![rank](https://make.fun/badge/news-image-20261204/mlzl1426/makefun-news-image-1204/rank.svg)](https://make.fun/c/news-image-20261204)
-[![reward](https://make.fun/badge/news-image-20261204/mlzl1426/makefun-news-image-1204/reward.svg)](https://make.fun/c/news-image-20261204)
+[![make.fun bounty](https://make.fun/badge/news-image-20261204.svg)](https://make.fun/bounty/news-image-20261204)
+[![rank](https://make.fun/badge/news-image-20261204/mlzl1426/makefun-news-image-1204/rank.svg)](https://make.fun/bounty/news-image-20261204/leaderboard)
+[![reward](https://make.fun/badge/news-image-20261204/mlzl1426/makefun-news-image-1204/reward.svg)](https://make.fun/bounty/news-image-20261204)
 
-An entry for the [make.fun](https://make.fun) one-day world-news image
-contest of **Friday 4 December 2026**: one 1024×1024 picture that sums up
-the day's news, drawn as a newspaper front page.
+One image summing up the world's news of **Friday 4 December 2026**, drawn as a
+newspaper front page: a Kyiv hero scene (Oasis mall strike, 4 dead, day of
+mourning), two feature panels (Kim Jong Un returns home from China; record
+El Niño, strongest since 1950), a numbers strip (62 Papua deaths, 22,500 Gaza
+tents, $2.8bn famine gap, gold $3,750 / Brent $93), and 29 numbered story cards
+— 32 sourced stories across 7 continents in all, every one dated Friday 4 Dec
+and labelled with its source (Reuters, AP, AFP, UN, WMO, EU Commission,
+RNZ Pacific, PACNEWS, ESPNcricinfo, and others).
 
-The front page leads with the missile strike on Kyiv's Oasis shopping
-mall (4 dead, third straight day of daytime strikes), then nine cards
-across regions and fields: Kim Jong Un wrapping up his China state
-visit, India's parliament voting to redraw the electoral map, the WMO
-warning that the record El Niño will persist into 2027, the EU's
-preliminary finding that Meta failed to curb scam ads, Nepal declaring
-3,915 flood-missing people dead, Gaza displacement camps flooding in
-winter rain, tributes to Warren Buffett, the post-quantum encryption
-alarm, and the UN famine warning for Somalia, South Sudan and Sudan.
-A footer strip carries the day's Paris shadow-fleet conference and
-Ben Stokes ruling out a Test comeback.
+## Layout
 
-## How it runs
+- `entry.png` — the 1024×1024 front page the judge sees.
+- `draw.py` — deterministic Pillow script that draws `entry.png` from the
+  story list; rerunning it reproduces the same bytes.
+- `main.ts` — copies `entry.png` to the output directory and checks the
+  gate limits (PNG/JPEG, ≤1 MiB, ≤1024×1024).
 
-`main.ts` (Node 22, standard library only) copies `entry.png` to the
-output directory and checks it against the gate limits (whole PNG/JPEG,
-at most 1024×1024 and 1 MiB). The image itself is drawn by `draw.py`
-(Pillow, fixed coordinates, no randomness), so the picture is
-reproducible byte for byte:
+## Run locally
 
 ```sh
-python3 draw.py                 # redraws entry.png
+python3 draw.py          # redraw entry.png
 mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
 ```
-
-## License
-
-MIT — see `LICENSE`.

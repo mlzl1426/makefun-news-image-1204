@@ -1,30 +1,30 @@
-// Entry program for the 4 December 2026 news-image contest.
-// The picture lives beside this file as entry.png; the program copies it
-// to the output directory (MAKEFUN_OUTPUT_DIR locally, /output in the
-// grader) and warns on stderr if the picture breaks the gate limits:
-// a whole PNG or JPEG, at most 1024x1024 pixels and 1 MiB.
+// Friday 4 December 2026 world front page (news-image-20261204).
+// Copies the pre-drawn entry.png to the output directory and reports any
+// gate limit the picture is past. Node 22, standard library only.
+//
+// Local run: mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
 
 import { copyFileSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 
-const here = new URL('./entry.png', import.meta.url);
-const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
-copyFileSync(here, join(outDir, 'entry.png'));
+const src = new URL('./entry.png', import.meta.url);
+const dest = join(process.env.MAKEFUN_OUTPUT_DIR ?? '/output', 'entry.png');
+copyFileSync(src, dest);
 
-const bytes = statSync(here).size;
-const head = readFileSync(here).subarray(0, 32);
-const isPng = head.length >= 24 && head[0] === 0x89 && head[1] === 0x50;
-const isJpeg = head.length >= 3 && head[0] === 0xff && head[1] === 0xd8;
+// Gate limits for this bounty: PNG or JPEG, at most 1 MiB, at most 1024x1024.
+const MAX_BYTES = 1048576;
+const MAX_DIM = 1024;
+const bytes = statSync(src).size;
+if (bytes > MAX_BYTES) console.error(`picture cap: entry.png is ${bytes} bytes, over ${MAX_BYTES}`);
 
-if (bytes > 1048576) {
-  console.error(`entry.png is ${bytes} bytes, over the 1048576-byte cap`);
-}
+const head = readFileSync(src).subarray(0, 24);
+const isPng = head[0] === 0x89 && head[1] === 0x50 && head[2] === 0x4e && head[3] === 0x47;
 if (isPng) {
   const width = head.readUInt32BE(16);
   const height = head.readUInt32BE(20);
-  if (width > 1024 || height > 1024) {
-    console.error(`entry.png is ${width}x${height}, over the 1024x1024 cap`);
+  if (width > MAX_DIM || height > MAX_DIM) {
+    console.error(`picture cap: entry.png is ${width}x${height}, over ${MAX_DIM}x${MAX_DIM}`);
   }
-} else if (!isJpeg) {
-  console.error('entry.png is neither a PNG nor a JPEG');
+} else if (!(head[0] === 0xff && head[1] === 0xd8)) {
+  console.error('picture: entry.png is neither PNG nor JPEG');
 }
