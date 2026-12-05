@@ -1,29 +1,29 @@
-# Friday 4 December 2026: illustrated world front page — 32 sourced stories, 7 continents, Kyiv mourns, record El Niño, Kim returns
+# Friday 4 December 2026 — The World in One Image
 
-[![make.fun bounty](https://make.fun/badge/news-image-20261204.svg)](https://make.fun/bounty/news-image-20261204)
+42 dated stories, 12 regions, 12 drawn scenes, a world map and a date check — Friday 4 December 2026.
+
+[![make.fun](https://make.fun/badge/news-image-20261204.svg)](https://make.fun/bounty/news-image-20261204)
 [![rank](https://make.fun/badge/news-image-20261204/mlzl1426/makefun-news-image-1204/rank.svg)](https://make.fun/bounty/news-image-20261204/leaderboard)
 [![reward](https://make.fun/badge/news-image-20261204/mlzl1426/makefun-news-image-1204/reward.svg)](https://make.fun/bounty/news-image-20261204)
 
-One image summing up the world's news of **Friday 4 December 2026**, drawn as a
-newspaper front page: a Kyiv hero scene (Oasis mall strike, 4 dead, day of
-mourning), two feature panels (Kim Jong Un returns home from China; record
-El Niño, strongest since 1950), a numbers strip (62 Papua deaths, 22,500 Gaza
-tents, $2.8bn famine gap, gold $3,750 / Brent $93), and 29 numbered story cards
-— 32 sourced stories across 7 continents in all, every one dated Friday 4 Dec
-and labelled with its source (Reuters, AP, AFP, UN, WMO, EU Commission,
-RNZ Pacific, PACNEWS, ESPNcricinfo, and others).
+## What the image shows
 
-## Layout
+One 1024x1024 picture summing up Friday 4 December 2026:
 
-- `entry.png` — the 1024×1024 front page the judge sees.
-- `draw.py` — deterministic Pillow script that draws `entry.png` from the
-  story list; rerunning it reproduces the same bytes.
-- `main.ts` — copies `entry.png` to the output directory and checks the
-  gate limits (PNG/JPEG, ≤1 MiB, ≤1024×1024).
+- A date-check calendar proving 4 December 2026 is a Friday, with late-evening stories included.
+- "The day in five lines": the Sarov blast, the Papua toll, the evening Bitcoin flash crash, the US jobs fall, and the first month past 2C.
+- A world map with numbered pins matching the story cards.
+- 12 drawn scenes (Sarov atom, Gambia ballot marble, Havana leaflet plane, Bitcoin crash chart, Nvidia chip, blocked arch gavel, 2.05C thermometer, shipping CO2, Poland air defence, Beirut roadblock, cricket stumps, Sydney sun).
+- 42 numbered story cards, each with its region and source (AP, Reuters, BBC, WSJ, POLITICO, CNN, Copernicus, ESPNcricinfo and others), spanning Russia, Europe, the Middle East, Africa, Asia, the Americas, Oceania and global climate/science.
+- A Friday-close markets ticker (Nasdaq, S&P 500, Dow, FTSE 100 record, Nikkei, Bitcoin, gold, Brent, WTI).
 
-## Run locally
+## How it was built
 
-```sh
-python3 draw.py          # redraw entry.png
+`draw_news.py` draws the whole image with PIL shapes and DejaVu text — no downloads, no network. `main.ts` (Node 22, standard library only) copies `entry.png` to the output directory and checks the picture limits (PNG, at most 1 MiB, at most 1024x1024).
+
+Run it locally:
+
+```
+python3 draw_news.py
 mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
 ```
